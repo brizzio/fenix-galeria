@@ -35,3 +35,29 @@ docker compose logs -f wp
 - If you also run docker compose from Windows, stop it first to avoid port 8080 conflicts.
 - wp-content/uploads is large and should not be committed to git (see .gitignore).
 
+
+## Backup (DB + uploads)
+
+Run from WSL:
+
+`ash
+cd ~/wp-local
+./scripts/backup.sh
+`
+
+This creates ackup/YYYYmmdd-HHMMSS/ with:
+- db.sql
+- uploads/ (copy of wp-content/uploads)
+
+### Restore on another machine
+
+1) Start containers:
+
+`ash
+docker compose up -d
+`
+
+2) Import the database:
+
+`ash
+docker compose exec -T db sh -c 'mysql -u

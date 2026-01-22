@@ -25,3 +25,6 @@ wocomapi
 
 # Backups
 wp-content/updraft/
+
+# backups
+backup/
