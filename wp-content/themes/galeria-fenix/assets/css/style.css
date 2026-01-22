@@ -1,0 +1,4509 @@
+/*
+Theme Name: Galeria Fenix
+Theme URI: https://galeriafenix.com.br/
+Author: Sorocabacom
+Author URI: https://galeriafenix.com.br/
+Description: Galeria Fenix
+Version: 2023
+Text Domain: Galeria Fenix
+*/
+
+@import url("https://fonts.googleapis.com/css2?family=Archivo:wght@200&family=Montserrat:wght@200&family=Raleway:wght@300;400;600&family=Red+Hat+Display:wght@300&display=block");
+
+@font-face {
+  font-family: "Caviar Dreams";
+  src: url("fonts/CaviarDreams.eot");
+  src: url("fonts/CaviarDreams.eot?#iefix") format("embedded-opentype"),
+    url("fonts/CaviarDreams.woff2") format("woff2"),
+    url("fonts/CaviarDreams.woff") format("woff"),
+    url("fonts/CaviarDreams.ttf") format("truetype"),
+    url("fonts/CaviarDreams.svg#CaviarDreams") format("svg");
+  font-weight: normal;
+  font-style: normal;
+  font-display: block;
+}
+
+/*--------------------------------------------------------------
+# Base
+--------------------------------------------------------------*/
+body {
+  font-family: "Open Sans", sans-serif;
+  color: #444444;
+  overflow-x: hidden;
+}
+
+a,
+a:hover {
+  color: #000;
+  text-decoration: none;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: "Caviar Dreams";
+  margin-bottom: 0;
+}
+
+/*--------------------------------------------------------------
+# General
+--------------------------------------------------------------*/
+@media screen and (min-width: 960px) {
+  .container {
+    width: 960px;
+  }
+  .h3,
+  h3 {
+    font-size: 1.4rem;
+  }
+}
+
+.bg-white {
+  background: #fff;
+}
+
+.mobile {
+  display: none !important;
+}
+
+.relative {
+  position: relative;
+}
+
+.pt-40 {
+  padding-top: 40px;
+}
+
+p.status {
+  font-family: "Caviar Dreams";
+  font-weight: bold;
+  text-align: center;
+  padding: 10px;
+  margin-top: 20px;
+  margin-bottom: 0;
+  color: #fff;
+  display: none;
+  font-size: 13px;
+}
+p.status.success {
+  background: rgb(113, 185, 113);
+}
+p.status.danger {
+  background: #e89393;
+}
+
+bdi {
+  font-weight: 900;
+}
+
+p {
+  color: #000;
+  margin: auto;
+}
+
+.center {
+  width: fit-content;
+  display: block;
+  margin: auto;
+}
+
+@media screen and (max-width: 768px) {
+  .flex-direction-column-reverse {
+    flex-direction: column-reverse;
+  }
+
+  .padding-bottom-30 {
+    padding-bottom: 30px;
+  }
+
+  .woocommerce table.shop_table th,
+  .woocommerce table.shop_table td {
+    width: 100% !important;
+  }
+
+  .woocommerce-privacy-policy-text {
+    padding-bottom: 20px;
+  }
+
+  .desktop,
+  .woocommerce table.cart td.actions {
+    display: none !important;
+  }
+
+  .mobile {
+    display: block !important;
+  }
+
+  .center {
+    width: fit-content;
+    display: block !important;
+    margin: auto;
+  }
+}
+
+/* section:nth-child(even),
+section:nth-child(odd) {
+    padding-top: 80px;
+} */
+
+/* 
+main {
+    padding-bottom: 80px;
+} */
+
+/*--------------------------------------------------------------
+# Back to top button
+--------------------------------------------------------------*/
+.back-to-top {
+  position: fixed;
+  visibility: hidden;
+  opacity: 0;
+  right: 15px;
+  bottom: 15px;
+  z-index: 996;
+  background: #000;
+  width: 40px;
+  height: 40px;
+  border-radius: 4px;
+  transition: all 0.4s;
+}
+
+.back-to-top i {
+  font-size: 28px;
+  color: #fff;
+  line-height: 0;
+}
+
+.back-to-top i:hover {
+  color: #000;
+}
+
+.back-to-top:hover {
+  background: #fff;
+  color: #000;
+}
+
+.back-to-top.active {
+  visibility: visible;
+  opacity: 1;
+}
+
+/*--------------------------------------------------------------
+# Buttoms
+--------------------------------------------------------------*/
+.btn {
+  display: inline-block;
+  text-align: center;
+  white-space: nowrap;
+  vertical-align: middle;
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+  user-select: none;
+  border: 1px solid transparent;
+  padding: 0.375rem 3.75rem;
+  font-size: 1rem;
+  line-height: 1.5;
+  border-radius: 0;
+  transition: color 0.15s ease-in-out, background-color 0.15s ease-in-out,
+    border-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out;
+}
+
+.btn-black {
+  background-color: #000;
+  color: #fff;
+  font-family: "Caviar Dreams";
+  text-transform: capitalize;
+  font-weight: 600;
+  letter-spacing: 3px;
+}
+
+.btn-black:hover {
+  background-color: #fff;
+  color: #000;
+}
+
+.border-white {
+  border: 2px solid #fff;
+}
+
+/*--------------------------------------------------------------
+# Preloader
+--------------------------------------------------------------*/
+#preloader {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 9999;
+  overflow: hidden;
+  background: #fff;
+}
+
+#preloader div:first-child {
+  position: fixed;
+  top: calc(50% - 3px);
+  left: calc(50% - 10px);
+}
+
+#preloader div:last-child:before {
+  content: "";
+  position: fixed;
+  top: calc(50% - 30px);
+  left: calc(50% - 30px);
+  border: 6px solid #000;
+  border-top-color: #fff;
+  border-bottom-color: #fff;
+  border-radius: 50%;
+  width: 90px;
+  height: 90px;
+  animation: animate-preloader 1s linear infinite;
+}
+
+@keyframes animate-preloader {
+  0% {
+    transform: rotate(0deg);
+  }
+
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+/*--------------------------------------------------------------
+# Disable aos animation delay on mobile devices
+--------------------------------------------------------------*/
+@media screen and (max-width: 768px) {
+  [data-aos-delay] {
+    transition-delay: 0 !important;
+  }
+}
+
+/*--------------------------------------------------------------
+# Header
+--------------------------------------------------------------*/
+#header {
+  transition: all 0.5s;
+  background: #fff;
+  z-index: 997;
+  padding: 15px 0;
+  border-bottom: 1px solid #e6f2fb;
+}
+
+#header.header-scrolled {
+  border-color: #fff;
+  box-shadow: 0px 2px 15px rgba(18, 66, 101, 0.08);
+}
+
+#header .logo {
+  font-size: 28px;
+  margin: 0;
+  padding: 0;
+  line-height: 1;
+  font-weight: 300;
+  letter-spacing: 0.5px;
+  font-family: "Poppins", sans-serif;
+}
+
+#header .logo a {
+  color: #16507b;
+}
+
+#header .logo img {
+  max-height: 40px;
+}
+
+#header .logo-desk img {
+  width: 100%;
+}
+
+#header .logo-mobile {
+  display: none;
+}
+
+#header .pesquisa {
+  display: none;
+  position: absolute;
+  padding: 30px;
+  right: 350px;
+  background-color: #fff;
+}
+
+#header .search-container form {
+  border-bottom: 1px solid;
+}
+
+#header .search-container form {
+  display: flex;
+  width: 100%;
+  justify-content: center;
+}
+
+#header input[type="text"] {
+  padding: 6px;
+  margin-top: 8px;
+  font-size: 17px;
+  border: none;
+  width: 100%;
+}
+
+#header input[type="text"]:focus:focus-visible {
+  outline: none;
+}
+
+#header .search-container button {
+  padding: 6px 10px;
+  margin-top: 8px;
+  background: transparent;
+  font-size: 17px;
+  border: none;
+  cursor: pointer;
+  color: #1e1e1e;
+  width: 100%;
+  text-align: right;
+}
+
+#header .search-container .sem-resultado {
+  background: rgb(209, 112, 112);
+  color: #fff;
+  font-family: "Caviar Dreams";
+  padding: 10px;
+  display: none;
+  margin-top: 10px;
+  font-weight: bold;
+}
+
+@media screen and (max-width: 768px) {
+  #header .search-container {
+    float: none;
+  }
+
+  #header input[type="text"],
+  #header .search-container button {
+    float: none;
+    display: block;
+    text-align: left;
+    width: 100%;
+    margin: 0;
+    padding: 14px;
+  }
+
+  #header .col-menu {
+    width: 33.3333%;
+  }
+
+  #header .botao-cart .qty {
+    position: absolute;
+    right: 10px;
+    top: 14px;
+  }
+}
+
+@media (max-width: 992px) {
+  #header .search-container .col-lg-10 {
+    width: 100%;
+  }
+
+  #header .logo-desk {
+    display: none;
+  }
+
+  #header .logo-mobile {
+    display: block;
+    text-align: center;
+  }
+
+  .botao-cart a {
+    padding: 2px;
+  }
+
+  #header .pesquisa {
+    right: 0;
+    width: 100%;
+  }
+}
+
+/*--------------------------------------------------------------
+# Navigation Menu
+--------------------------------------------------------------*/
+/**
+* Desktop Navigation 
+*/
+.navbar {
+  padding: 0;
+}
+
+.navbar ul {
+  margin: 0;
+  padding: 0;
+  display: none;
+  list-style: none;
+  align-items: center;
+}
+
+.navbar li {
+  position: relative;
+}
+
+.navbar a,
+.navbar a:focus {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 0 10px 30px;
+  font-size: 14px;
+  color: #16507b;
+  white-space: nowrap;
+  transition: 0.3s;
+}
+
+.navbar a i,
+.navbar a:focus i {
+  font-size: 12px;
+  line-height: 0;
+  margin-left: 5px;
+}
+
+.navbar a:hover,
+.navbar .current_page_item a,
+.navbar .current_page_item a:focus,
+.navbar li:hover > a {
+  color: #2487ce;
+}
+
+.navbar .getstarted,
+.navbar .getstarted:focus {
+  background: #2487ce;
+  padding: 8px 20px;
+  margin-left: 30px;
+  border-radius: 4px;
+  color: #fff;
+}
+
+.navbar .getstarted:hover,
+.navbar .getstarted:focus:hover {
+  color: #fff;
+  background: #3194db;
+}
+
+.navbar .dropdown ul {
+  display: block;
+  position: absolute;
+  left: 14px;
+  top: calc(100% + 30px);
+  margin: 0;
+  padding: 10px 0;
+  z-index: 99;
+  opacity: 0;
+  visibility: hidden;
+  background: #fff;
+  box-shadow: 0px 0px 30px rgba(127, 137, 161, 0.25);
+  transition: 0.3s;
+  border-radius: 4px;
+}
+
+.navbar .dropdown ul li {
+  min-width: 200px;
+}
+
+.navbar .dropdown ul a {
+  padding: 10px 20px;
+  text-transform: none;
+}
+
+.navbar .dropdown ul a i {
+  font-size: 12px;
+}
+
+.navbar .dropdown ul a:hover,
+.navbar .dropdown ul .current_page_item a:hover,
+.navbar .dropdown ul li:hover > a {
+  color: #2487ce;
+}
+
+.navbar .dropdown:hover > ul {
+  opacity: 1;
+  top: 100%;
+  visibility: visible;
+}
+
+.navbar .dropdown .dropdown ul {
+  top: 0;
+  left: calc(100% - 30px);
+  visibility: hidden;
+}
+
+.navbar .dropdown .dropdown:hover > ul {
+  opacity: 1;
+  top: 0;
+  left: 100%;
+  visibility: visible;
+}
+
+@media (max-width: 1366px) {
+  .navbar .dropdown .dropdown ul {
+    left: -90%;
+  }
+
+  .navbar .dropdown .dropdown:hover > ul {
+    left: -100%;
+  }
+}
+
+/**
+* Mobile Navigation 
+*/
+.mobile-nav-toggle {
+  color: #124265;
+  font-size: 28px;
+  cursor: pointer;
+  /* display: none; */
+  line-height: 0;
+  transition: 0.5s;
+  z-index: 999;
+  position: relative;
+}
+
+.bi-x {
+  color: #000;
+  border: 1px solid;
+  border-radius: 100px;
+  font-size: 28px;
+  cursor: pointer;
+  display: none;
+  line-height: 0;
+  transition: 0.5s;
+  z-index: 999;
+  position: absolute;
+  top: 50px;
+  right: 20px;
+}
+
+@media (max-width: 991px) {
+  .mobile-nav-toggle {
+    display: block;
+  }
+
+  .navbar ul {
+    display: none;
+  }
+}
+
+.navbar-mobile {
+  position: relative;
+  top: -10px;
+  right: 0;
+  left: 0;
+  bottom: 0;
+  /* background: rgba(10, 38, 58, 0.9); */
+  transition: 0.3s;
+  z-index: 999;
+  width: 384px;
+}
+
+.navbar-mobile .mobile-nav-toggle {
+  position: absolute;
+  top: 15px;
+  right: 15px;
+}
+
+.navbar-mobile ul {
+  display: block;
+  position: absolute;
+  top: 55px;
+  right: 15px;
+  bottom: 15px;
+  left: 15px;
+  padding: 30px 0;
+  background-color: #fff;
+  overflow-y: auto;
+  transition: 0.3s;
+  height: fit-content;
+}
+
+.navbar-mobile a,
+.navbar-mobile a:focus {
+  padding: 10px 20px;
+  font-size: 15px;
+  color: #000 !important;
+  text-transform: uppercase;
+  font-family: "Caviar Dreams";
+  font-weight: 600;
+}
+
+.navbar-mobile a:hover,
+.navbar-mobile .current_page_item a,
+.navbar-mobile li:hover > a {
+  text-decoration: underline;
+}
+
+.navbar-mobile .getstarted,
+.navbar-mobile .getstarted:focus {
+  margin: 15px;
+}
+
+.navbar-mobile .dropdown ul {
+  position: static;
+  display: none;
+  margin: 10px 20px;
+  padding: 10px 0;
+  z-index: 99;
+  opacity: 1;
+  visibility: visible;
+  background: #fff;
+  box-shadow: 0px 0px 30px rgba(127, 137, 161, 0.25);
+}
+
+.navbar-mobile .dropdown ul li {
+  min-width: 200px;
+}
+
+.navbar-mobile .dropdown ul a {
+  padding: 10px 20px;
+}
+
+.navbar-mobile .dropdown ul a i {
+  font-size: 12px;
+}
+
+.navbar-mobile .dropdown ul a:hover,
+.navbar-mobile .dropdown ul .current_page_item a:hover,
+.navbar-mobile .dropdown ul li:hover > a {
+  color: #2487ce;
+}
+
+.navbar-mobile .dropdown > .dropdown-current_page_item a {
+  display: block;
+}
+
+.botao-cart {
+  float: right;
+  display: flex;
+}
+
+.botao-cart a {
+  color: #000;
+  font-size: 20px;
+  padding: 10px;
+}
+
+.botao-cart .qty {
+  background: #000;
+  width: 20px;
+  height: 20px;
+  color: #fff;
+  font-size: 12px;
+  border-radius: 100px;
+  display: inline-block;
+  text-align: center;
+  padding: 2px;
+  position: relative;
+  bottom: 10px;
+  font-family: "MontSerrat";
+  font-weight: 900;
+}
+
+@media (max-width: 768px) {
+  .navbar-mobile {
+    position: absolute;
+    top: 20px;
+    width: auto;
+  }
+  .navbar-mobile ul {
+    width: initial;
+  }
+}
+
+/*--------------------------------------------------------------
+# Hero Section
+--------------------------------------------------------------*/
+#hero {
+  width: 100%;
+  position: relative;
+  background-color: #fff;
+  background-size: cover;
+  position: relative;
+  padding: 0;
+}
+
+#hero:before {
+  content: "";
+  /* background: rgba(255, 255, 255, 0.8); */
+  position: absolute;
+  bottom: 0;
+  top: 0;
+  left: 0;
+  right: 0;
+}
+
+#hero .single-item {
+  width: 100%;
+  height: 100vh;
+}
+
+#hero .single-item .content-banner {
+  height: 300px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-evenly;
+  padding-bottom: 50px;
+}
+
+#hero .single-item .content-banner h1 {
+  margin: 0;
+  font-size: 36px;
+  font-weight: 700;
+  color: #fff;
+  width: max-content;
+}
+
+#hero .single-item .content-banner h2 {
+  width: max-content;
+  background: #fff;
+  padding: 10px;
+}
+
+#hero .single-item .banner {
+  background-size: cover;
+}
+
+#hero .single-item .container {
+  height: 100vh;
+}
+
+#hero .container {
+  padding-top: 80px;
+  /* padding-bottom: 80px; */
+}
+
+#hero h1 {
+  margin: 0;
+  font-size: 36px;
+  font-weight: 700;
+}
+
+#hero h2 {
+  color: #000;
+  padding: 10px;
+  font-size: 22px;
+}
+
+#hero .btn-get-started {
+  font-family: "Poppins", sans-serif;
+  font-weight: 500;
+  font-size: 14px;
+  letter-spacing: 0.5px;
+  display: inline-block;
+  padding: 14px 50px;
+  border-radius: 5px;
+  transition: 0.5s;
+  margin-top: 30px;
+  color: #fff;
+  background: #2487ce;
+}
+
+#hero .btn-get-started:hover {
+  background: #3194db;
+}
+
+#hero .icon-boxes {
+  margin-top: 100px;
+}
+
+#hero .icon-box {
+  padding: 50px 30px;
+  position: relative;
+  overflow: hidden;
+  background: #fff;
+  box-shadow: 0 0 29px 0 rgba(18, 66, 101, 0.08);
+  transition: all 0.3s ease-in-out;
+  border-radius: 8px;
+  z-index: 1;
+}
+
+#hero .icon-box .title {
+  font-weight: 700;
+  margin-bottom: 15px;
+  font-size: 18px;
+}
+
+#hero .icon-box .title a {
+  color: #124265;
+  transition: 0.3s;
+}
+
+#hero .icon-box .description {
+  font-size: 15px;
+  line-height: 28px;
+  margin-bottom: 0;
+}
+
+#hero .icon-box .icon {
+  margin-bottom: 20px;
+  padding-top: 10px;
+  display: inline-block;
+  transition: all 0.3s ease-in-out;
+  font-size: 36px;
+  line-height: 1;
+  color: #2487ce;
+}
+
+#hero .icon-box:hover {
+  transform: scale(1.08);
+}
+
+#hero .icon-box:hover .title a {
+  color: #2487ce;
+}
+
+#hero .estilo .slick-slide > div:first-child > div:first-child {
+  height: 333px;
+}
+
+#hero .estilo .slick-slide h2 {
+  background-color: #000;
+  color: #fff;
+  padding: 10px;
+  margin-left: 20px;
+  max-width: 100%;
+  width: 300px;
+}
+
+#hero .estilo .banner {
+  background-size: cover;
+  background-repeat: no-repeat;
+}
+
+@media (min-width: 1024px) {
+  #hero {
+    background-attachment: fixed;
+  }
+}
+
+@media (max-width: 800px) {
+  #hero,
+  #hero .single-item,
+  #hero .single-item .container {
+    height: auto;
+  }
+}
+
+@media (max-width: 992px) {
+  #hero {
+    height: auto;
+    padding-top: 35px;
+  }
+
+  #hero h1 {
+    font-size: 28px;
+    line-height: 36px;
+  }
+
+  #hero h2 {
+    font-size: 18px;
+    line-height: 24px;
+  }
+}
+
+/*--------------------------------------------------------------
+# Sections Estilo
+--------------------------------------------------------------*/
+
+#estilo {
+  width: 100%;
+  position: relative;
+  background-color: #fff;
+  background-size: cover;
+  position: relative;
+  padding-top: 0;
+}
+
+#estilo:before {
+  content: "";
+  /* background: rgba(255, 255, 255, 0.8); */
+  position: absolute;
+  bottom: 0;
+  top: 0;
+  left: 0;
+  right: 0;
+}
+
+#estilo .single-item {
+  width: 100%;
+  height: 100vh;
+}
+
+#estilo .single-item .content-banner {
+  height: 300px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-evenly;
+  padding-bottom: 50px;
+}
+
+#estilo .single-item .content-banner h1 {
+  margin: 0;
+  font-size: 36px;
+  font-weight: 700;
+  color: #fff;
+  width: max-content;
+}
+
+#estilo .single-item .content-banner h2 {
+  width: max-content;
+  background: #fff;
+  padding: 10px;
+}
+
+#estilo .single-item .banner {
+  background-size: cover;
+}
+
+#estilo .single-item .container {
+  height: 100vh;
+}
+
+#estilo .container {
+  padding-top: 80px;
+  /* padding-bottom: 80px; */
+}
+
+#estilo h1 {
+  margin: 0;
+  font-size: 36px;
+  font-weight: 700;
+}
+
+#estilo .btn-get-started {
+  font-family: "Poppins", sans-serif;
+  font-weight: 500;
+  font-size: 14px;
+  letter-spacing: 0.5px;
+  display: inline-block;
+  padding: 14px 50px;
+  border-radius: 5px;
+  transition: 0.5s;
+  margin-top: 30px;
+  color: #fff;
+  background: #2487ce;
+}
+
+#estilo .btn-get-started:hover {
+  background: #3194db;
+}
+
+#estilo .icon-boxes {
+  margin-top: 100px;
+}
+
+#estilo .icon-box {
+  padding: 50px 30px;
+  position: relative;
+  overflow: hidden;
+  background: #fff;
+  box-shadow: 0 0 29px 0 rgba(18, 66, 101, 0.08);
+  transition: all 0.3s ease-in-out;
+  border-radius: 8px;
+  z-index: 1;
+}
+
+#estilo .icon-box .title {
+  font-weight: 700;
+  margin-bottom: 15px;
+  font-size: 18px;
+}
+
+#estilo .icon-box .title a {
+  color: #124265;
+  transition: 0.3s;
+}
+
+#estilo .icon-box .description {
+  font-size: 15px;
+  line-height: 28px;
+  margin-bottom: 0;
+}
+
+#estilo .icon-box .icon {
+  margin-bottom: 20px;
+  padding-top: 10px;
+  display: inline-block;
+  transition: all 0.3s ease-in-out;
+  font-size: 36px;
+  line-height: 1;
+  color: #2487ce;
+}
+
+#estilo .icon-box:hover {
+  transform: scale(1.08);
+}
+
+#estilo .icon-box:hover .title a {
+  color: #2487ce;
+}
+
+#estilo .estilo .slick-slide > div:first-child > div:first-child {
+  height: 333px;
+}
+
+#estilo .estilo .slick-slide h2 {
+  background-color: #000;
+  color: #fff;
+  padding: 10px;
+  margin-left: 20px;
+  max-width: 100%;
+  width: 300px;
+  font-size: large;
+}
+
+#estilo .estilo .banner {
+  background-size: cover;
+  background-repeat: no-repeat;
+}
+
+#estilo .estilo .banner a {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  top: 0;
+}
+
+@media (min-width: 1024px) {
+  #estilo {
+    background-attachment: fixed;
+  }
+}
+
+@media (max-width: 800px) {
+  #estilo,
+  #estilo .single-item,
+  #estilo .single-item .container {
+    height: auto;
+  }
+}
+
+@media (max-width: 992px) {
+  #estilo {
+    height: auto;
+    padding-top: 35px;
+  }
+
+  #estilo h1 {
+    font-size: 28px;
+    line-height: 36px;
+  }
+}
+
+#sb_instagram .sbi_follow_btn a,
+.descricao {
+  font-family: "Caviar Dreams";
+}
+
+/*--------------------------------------------------------------
+# Sections General
+--------------------------------------------------------------*/
+section {
+  padding: 80px 0;
+  overflow: hidden;
+}
+
+.fst-italic {
+  font-family: "Caviar Dreams";
+}
+
+.section-bg {
+  background-color: #f8fbfe;
+}
+
+.section-title {
+  text-align: center;
+  /* padding-bottom: 30px; */
+}
+
+.section-title h2 {
+  font-size: 32px;
+  font-weight: 600;
+  text-transform: uppercase;
+  margin-bottom: 20px;
+  padding-bottom: 0;
+  color: #000;
+}
+
+.section-title p {
+  margin-bottom: 0;
+  font-size: 14px;
+  color: #919191;
+}
+
+.slick-next {
+  right: 25px !important;
+}
+
+.slick-prev {
+  left: 25px !important;
+  z-index: 99;
+}
+
+@media (max-width: 768px) {
+  section {
+    padding-bottom: 40px;
+  }
+}
+
+/*--------------------------------------------------------------
+# About
+--------------------------------------------------------------*/
+.about .content h3 {
+  font-weight: 600;
+  font-size: 26px;
+}
+
+.about .content ul {
+  list-style: none;
+  padding: 0;
+}
+
+.about .content ul li {
+  padding-left: 28px;
+  position: relative;
+}
+
+.about .content ul li + li {
+  margin-top: 10px;
+}
+
+.about .content ul i {
+  position: absolute;
+  left: 0;
+  top: 2px;
+  font-size: 20px;
+  color: #2487ce;
+  line-height: 1;
+}
+
+.about .content p:last-child {
+  margin-bottom: 0;
+}
+
+.about .content .btn-learn-more {
+  font-family: "Raleway", sans-serif;
+  font-weight: 600;
+  font-size: 14px;
+  letter-spacing: 1px;
+  display: inline-block;
+  padding: 12px 32px;
+  border-radius: 5px;
+  transition: 0.3s;
+  line-height: 1;
+  color: #2487ce;
+  animation-delay: 0.8s;
+  margin-top: 6px;
+  border: 2px solid #2487ce;
+}
+
+.about .content .btn-learn-more:hover {
+  background: #2487ce;
+  color: #fff;
+  text-decoration: none;
+}
+
+/*--------------------------------------------------------------
+# Counts
+--------------------------------------------------------------*/
+.counts {
+  padding: 60px 0;
+}
+
+.counts .count-box {
+  width: 100%;
+  text-align: center;
+}
+
+.counts .count-box span {
+  font-size: 48px;
+  line-height: 48px;
+  display: block;
+  font-weight: 700;
+  color: #124265;
+  margin-left: 80px;
+  margin: auto;
+}
+
+.counts .count-box p {
+  padding: 8px 0 0 0;
+  font-family: "Raleway", sans-serif;
+  font-weight: 600;
+  font-size: 14px;
+  color: #1e6ca6;
+}
+
+/*--------------------------------------------------------------
+# Sobre
+--------------------------------------------------------------*/
+
+/* .sobre p {
+    width: 400px;
+} */
+
+/* .sobre .container:first-child {
+    padding-bottom: 100px;
+} */
+
+.sobre h2 {
+  font-weight: bold;
+  padding-bottom: 30px;
+}
+
+@media (max-width: 768px) {
+  .sobre .container:first-child {
+    padding-bottom: 40px;
+  }
+}
+
+.about-video .content {
+  font-size: 15px;
+}
+
+.about-video .content h3 {
+  font-weight: 700;
+  font-size: 24px;
+  color: #124265;
+}
+
+.about-video .content ul {
+  list-style: none;
+  padding: 0;
+}
+
+.about-video .content ul li {
+  padding-bottom: 10px;
+  padding-left: 28px;
+  position: relative;
+}
+
+.about-video .content ul i {
+  font-size: 24px;
+  color: #2487ce;
+  position: absolute;
+  left: 0;
+  top: -2px;
+}
+
+.about-video .content p:last-child {
+  margin-bottom: 0;
+}
+
+.about-video .play-btn {
+  width: 94px;
+  height: 94px;
+  background: radial-gradient(#2487ce 50%, rgba(36, 135, 206, 0.4) 52%);
+  border-radius: 50%;
+  display: block;
+  position: absolute;
+  left: calc(50% - 47px);
+  top: calc(50% - 47px);
+  overflow: hidden;
+}
+
+.about-video .play-btn::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translateX(-40%) translateY(-50%);
+  width: 0;
+  height: 0;
+  border-top: 10px solid transparent;
+  border-bottom: 10px solid transparent;
+  border-left: 15px solid #fff;
+  z-index: 100;
+  transition: all 400ms cubic-bezier(0.55, 0.055, 0.675, 0.19);
+}
+
+.about-video .play-btn::before {
+  content: "";
+  position: absolute;
+  width: 120px;
+  height: 120px;
+  animation-delay: 0s;
+  animation: pulsate-btn 2s;
+  animation-direction: forwards;
+  animation-iteration-count: infinite;
+  animation-timing-function: steps;
+  opacity: 1;
+  border-radius: 50%;
+  border: 5px solid rgba(36, 135, 206, 0.7);
+  top: -15%;
+  left: -15%;
+  background: rgba(198, 16, 0, 0);
+}
+
+.about-video .play-btn:hover::after {
+  border-left: 15px solid #2487ce;
+  transform: scale(20);
+}
+
+.about-video .play-btn:hover::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translateX(-40%) translateY(-50%);
+  width: 0;
+  height: 0;
+  border: none;
+  border-top: 10px solid transparent;
+  border-bottom: 10px solid transparent;
+  border-left: 15px solid #fff;
+  z-index: 200;
+  animation: none;
+  border-radius: 0;
+}
+
+@keyframes pulsate-btn {
+  0% {
+    transform: scale(0.6, 0.6);
+    opacity: 1;
+  }
+
+  100% {
+    transform: scale(1, 1);
+    opacity: 0;
+  }
+}
+
+/*--------------------------------------------------------------
+# Clients
+--------------------------------------------------------------*/
+.clients {
+  padding: 15px 0;
+  text-align: center;
+}
+
+.clients img {
+  max-width: 45%;
+  transition: all 0.4s ease-in-out;
+  display: inline-block;
+  padding: 15px 0;
+  filter: grayscale(100);
+}
+
+.clients img:hover {
+  filter: none;
+  transform: scale(1.15);
+}
+
+@media (max-width: 768px) {
+  .clients img {
+    max-width: 40%;
+  }
+}
+
+/*--------------------------------------------------------------
+# Testimonials
+--------------------------------------------------------------*/
+.testimonials .testimonials-carousel,
+.testimonials .testimonials-slider {
+  overflow: hidden;
+}
+
+.testimonials .testimonial-item {
+  box-sizing: content-box;
+  text-align: center;
+  min-height: 320px;
+}
+
+.testimonials .testimonial-item .testimonial-img {
+  width: 90px;
+  border-radius: 50%;
+  margin: 0 auto;
+}
+
+.testimonials .testimonial-item h3 {
+  font-size: 30px;
+  font-weight: 700;
+  margin: 10px 0 5px 0;
+  padding-bottom: 20px;
+  color: #111;
+  text-transform: uppercase;
+}
+
+.testimonials .testimonial-item h4 {
+  font-size: 17px;
+  color: #000;
+  margin: 0;
+}
+
+.testimonials .testimonial-item .quote-icon-left,
+.testimonials .testimonial-item .quote-icon-right {
+  color: #c9e3f5;
+  font-size: 26px;
+}
+
+.testimonials .testimonial-item .quote-icon-left {
+  display: inline-block;
+  left: -5px;
+  position: relative;
+}
+
+.testimonials .testimonial-item .quote-icon-right {
+  display: inline-block;
+  right: -5px;
+  position: relative;
+  top: 10px;
+}
+
+.testimonials .testimonial-item p {
+  font-family: "Caviar Dreams";
+  margin: 0 15px 15px 15px;
+  padding: 0 60px;
+  position: relative;
+  margin-bottom: 35px;
+  font-weight: 600;
+  border-radius: 6px;
+}
+
+.testimonials .testimonial-item p::after {
+  content: "";
+  width: 0;
+  height: 0;
+  border-top: 20px solid #f3f9fd;
+  border-right: 20px solid transparent;
+  border-left: 20px solid transparent;
+  position: absolute;
+  bottom: -20px;
+  left: calc(50% - 20px);
+}
+
+.testimonials .swiper-pagination {
+  margin-top: 20px;
+  position: relative;
+}
+
+.testimonials .swiper-pagination .swiper-pagination-bullet {
+  width: 12px;
+  height: 12px;
+  background-color: #fff;
+  opacity: 1;
+  border: 1px solid #000;
+}
+
+.testimonials .swiper-pagination .swiper-pagination-bullet-active {
+  background-color: #000;
+}
+
+.testimonials .swiper-button-next:after,
+.swiper-rtl .swiper-button-prev:after {
+  content: "";
+}
+
+.testimonials .swiper-button-prev:after,
+.swiper-rtl .swiper-button-next:after {
+  content: "";
+}
+
+@media (max-width: 768px) {
+  .testimonials .testimonial-item p {
+    padding: 30px;
+  }
+}
+
+/*--------------------------------------------------------------
+# Services
+--------------------------------------------------------------*/
+.services .icon-box {
+  text-align: center;
+  padding: 70px 20px 80px 20px;
+  transition: all ease-in-out 0.3s;
+  background: #fff;
+  box-shadow: 0px 5px 90px 0px rgba(110, 123, 131, 0.05);
+}
+
+.services .icon-box .icon {
+  margin: 0 auto;
+  width: 100px;
+  height: 100px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: ease-in-out 0.3s;
+  position: relative;
+}
+
+.services .icon-box .icon i {
+  font-size: 36px;
+  transition: 0.5s;
+  position: relative;
+}
+
+.services .icon-box .icon svg {
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
+.services .icon-box .icon svg path {
+  transition: 0.5s;
+  fill: #f5f5f5;
+}
+
+.services .icon-box h4 {
+  font-weight: 600;
+  margin: 10px 0 15px 0;
+  font-size: 22px;
+}
+
+.services .icon-box h4 a {
+  color: #124265;
+  transition: ease-in-out 0.3s;
+}
+
+.services .icon-box p {
+  line-height: 24px;
+  font-size: 14px;
+  margin-bottom: 0;
+}
+
+.services .icon-box:hover {
+  border-color: #fff;
+  box-shadow: 0px 0 35px 0 rgba(0, 0, 0, 0.08);
+}
+
+.services .iconbox-blue i {
+  color: #47aeff;
+}
+
+.services .iconbox-blue:hover .icon i {
+  color: #fff;
+}
+
+.services .iconbox-blue:hover .icon path {
+  fill: #47aeff;
+}
+
+.services .iconbox-orange i {
+  color: #ffa76e;
+}
+
+.services .iconbox-orange:hover .icon i {
+  color: #fff;
+}
+
+.services .iconbox-orange:hover .icon path {
+  fill: #ffa76e;
+}
+
+.services .iconbox-pink i {
+  color: #e80368;
+}
+
+.services .iconbox-pink:hover .icon i {
+  color: #fff;
+}
+
+.services .iconbox-pink:hover .icon path {
+  fill: #e80368;
+}
+
+.services .iconbox-yellow i {
+  color: #ffbb2c;
+}
+
+.services .iconbox-yellow:hover .icon i {
+  color: #fff;
+}
+
+.services .iconbox-yellow:hover .icon path {
+  fill: #ffbb2c;
+}
+
+.services .iconbox-red i {
+  color: #ff5828;
+}
+
+.services .iconbox-red:hover .icon i {
+  color: #fff;
+}
+
+.services .iconbox-red:hover .icon path {
+  fill: #ff5828;
+}
+
+.services .iconbox-teal i {
+  color: #11dbcf;
+}
+
+.services .iconbox-teal:hover .icon i {
+  color: #fff;
+}
+
+.services .iconbox-teal:hover .icon path {
+  fill: #11dbcf;
+}
+
+/*--------------------------------------------------------------
+# Cta
+--------------------------------------------------------------*/
+.cta {
+  background: #2487ce;
+  background-size: cover;
+  padding: 60px 0;
+}
+
+.cta h3 {
+  color: #fff;
+  font-size: 28px;
+  font-weight: 700;
+}
+
+.cta p {
+  color: #fff;
+}
+
+.cta .cta-btn {
+  font-family: "Raleway", sans-serif;
+  font-weight: 600;
+  font-size: 14px;
+  letter-spacing: 1px;
+  display: inline-block;
+  padding: 10px 35px;
+  border-radius: 5px;
+  transition: 0.5s;
+  margin-top: 10px;
+  border: 2px solid #fff;
+  color: #fff;
+}
+
+.cta .cta-btn:hover {
+  background: #fff;
+  color: #2487ce;
+}
+
+/*--------------------------------------------------------------
+# Portfolio
+--------------------------------------------------------------*/
+.portfolio .portfolio-item {
+  margin-bottom: 30px;
+}
+
+.portfolio #portfolio-flters {
+  padding: 0;
+  margin: 0 auto 35px auto;
+  list-style: none;
+  text-align: center;
+  border-radius: 50px;
+  padding: 2px 15px;
+}
+
+.portfolio #portfolio-flters li {
+  cursor: pointer;
+  display: inline-block;
+  padding: 10px 15px 8px 15px;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1;
+  text-transform: uppercase;
+  color: #444444;
+  margin-bottom: 5px;
+  transition: all 0.3s ease-in-out;
+}
+
+.portfolio #portfolio-flters li:hover,
+.portfolio #portfolio-flters li.filter-active {
+  color: #2487ce;
+}
+
+.portfolio #portfolio-flters li:last-child {
+  margin-right: 0;
+}
+
+.portfolio .portfolio-wrap {
+  transition: 0.3s;
+  position: relative;
+  overflow: hidden;
+  z-index: 1;
+}
+
+.portfolio .portfolio-wrap::before {
+  content: "";
+  background: rgba(36, 135, 206, 0.6);
+  position: absolute;
+  left: 30px;
+  right: 30px;
+  top: 30px;
+  bottom: 30px;
+  transition: all ease-in-out 0.3s;
+  z-index: 2;
+  opacity: 0;
+}
+
+.portfolio .portfolio-wrap .portfolio-info {
+  opacity: 0;
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  text-align: center;
+  z-index: 3;
+  transition: all ease-in-out 0.3s;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.portfolio .portfolio-wrap .portfolio-info::before {
+  display: block;
+  content: "";
+  width: 48px;
+  height: 48px;
+  position: absolute;
+  top: 35px;
+  left: 35px;
+  border-top: 3px solid #fff;
+  border-left: 3px solid #fff;
+  transition: all 0.5s ease 0s;
+  z-index: 9994;
+}
+
+.portfolio .portfolio-wrap .portfolio-info::after {
+  display: block;
+  content: "";
+  width: 48px;
+  height: 48px;
+  position: absolute;
+  bottom: 35px;
+  right: 35px;
+  border-bottom: 3px solid #fff;
+  border-right: 3px solid #fff;
+  transition: all 0.5s ease 0s;
+  z-index: 9994;
+}
+
+.portfolio .portfolio-wrap .portfolio-info h4 {
+  font-size: 20px;
+  color: #fff;
+  font-weight: 600;
+}
+
+.portfolio .portfolio-wrap .portfolio-info p {
+  color: #ffffff;
+  font-size: 14px;
+  text-transform: uppercase;
+  padding: 0;
+  margin: 0;
+}
+
+.portfolio .portfolio-wrap .portfolio-links {
+  text-align: center;
+  z-index: 4;
+}
+
+.portfolio .portfolio-wrap .portfolio-links a {
+  color: rgba(255, 255, 255, 0.6);
+  margin: 0 2px;
+  font-size: 28px;
+  display: inline-block;
+  transition: 0.3s;
+}
+
+.portfolio .portfolio-wrap .portfolio-links a:hover {
+  color: #fff;
+}
+
+.portfolio .portfolio-wrap:hover::before {
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  opacity: 1;
+}
+
+.portfolio .portfolio-wrap:hover .portfolio-info {
+  opacity: 1;
+}
+
+.portfolio .portfolio-wrap:hover .portfolio-info::before {
+  top: 15px;
+  left: 15px;
+}
+
+.portfolio .portfolio-wrap:hover .portfolio-info::after {
+  bottom: 15px;
+  right: 15px;
+}
+
+/*--------------------------------------------------------------
+# Portfolio Details
+--------------------------------------------------------------*/
+.portfolio-details {
+  padding-top: 40px;
+}
+
+.portfolio-details .portfolio-details-slider img {
+  width: 100%;
+}
+
+.portfolio-details .portfolio-details-slider .swiper-pagination {
+  margin-top: 20px;
+  position: relative;
+}
+
+.portfolio-details
+  .portfolio-details-slider
+  .swiper-pagination
+  .swiper-pagination-bullet {
+  width: 12px;
+  height: 12px;
+  background-color: #fff;
+  opacity: 1;
+  border: 1px solid #2487ce;
+}
+
+.portfolio-details
+  .portfolio-details-slider
+  .swiper-pagination
+  .swiper-pagination-bullet-active {
+  background-color: #2487ce;
+}
+
+.portfolio-details .portfolio-info {
+  padding: 30px;
+  box-shadow: 0px 0 30px rgba(18, 66, 101, 0.08);
+}
+
+.portfolio-details .portfolio-info h3 {
+  font-size: 22px;
+  font-weight: 700;
+  margin-bottom: 20px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid #eee;
+}
+
+.portfolio-details .portfolio-info ul {
+  list-style: none;
+  padding: 0;
+  font-size: 15px;
+}
+
+.portfolio-details .portfolio-info ul li + li {
+  margin-top: 10px;
+}
+
+.portfolio-details .portfolio-description {
+  padding-top: 30px;
+}
+
+.portfolio-details .portfolio-description h2 {
+  font-size: 26px;
+  font-weight: 700;
+  margin-bottom: 20px;
+}
+
+.portfolio-details .portfolio-description p {
+  padding: 0;
+}
+
+/*--------------------------------------------------------------
+# Team
+--------------------------------------------------------------*/
+.team .member {
+  margin-bottom: 20px;
+  overflow: hidden;
+  text-align: center;
+  border-radius: 4px;
+  background: #fff;
+  box-shadow: 0px 2px 15px rgba(18, 66, 101, 0.08);
+}
+
+.team .member .member-img {
+  position: relative;
+  overflow: hidden;
+}
+
+.team .member .social {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  right: 0;
+  height: 40px;
+  opacity: 0;
+  transition: ease-in-out 0.3s;
+  text-align: center;
+  background: rgba(255, 255, 255, 0.85);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.team .member .social a {
+  transition: color 0.3s;
+  color: #124265;
+  margin: 0 10px;
+  display: inline-block;
+}
+
+.team .member .social a:hover {
+  color: #2487ce;
+}
+
+.team .member .social i {
+  font-size: 18px;
+  margin: 0 2px;
+  line-height: 0;
+}
+
+.team .member .member-info {
+  padding: 25px 15px;
+}
+
+.team .member .member-info h4 {
+  font-weight: 700;
+  margin-bottom: 5px;
+  font-size: 18px;
+  color: #124265;
+}
+
+.team .member .member-info span {
+  display: block;
+  font-size: 13px;
+  color: #aaaaaa;
+}
+
+.team .member .member-info p {
+  font-family: "CAviar Dreamns";
+  font-size: 14px;
+  line-height: 26px;
+  color: #777777;
+}
+
+.team .member:hover .social {
+  opacity: 1;
+}
+
+/*--------------------------------------------------------------
+# Pricing
+--------------------------------------------------------------*/
+.pricing .box {
+  padding: 40px 20px;
+  text-align: center;
+  border-radius: 8px;
+  position: relative;
+  overflow: hidden;
+  background: #fefefe;
+  box-shadow: 0px 5px 90px 0px rgba(110, 123, 131, 0.1);
+}
+
+.pricing .box h3 {
+  padding: 15px;
+  font-size: 18px;
+  text-transform: uppercase;
+  font-weight: 600;
+  color: #124265;
+}
+
+.pricing .box h4 {
+  font-size: 42px;
+  color: #2487ce;
+  font-weight: 500;
+  font-family: "Open Sans", sans-serif;
+  margin-bottom: 20px;
+}
+
+.pricing .box h4 sup {
+  font-size: 20px;
+  top: -15px;
+  left: -3px;
+}
+
+.pricing .box h4 span {
+  color: #bababa;
+  font-size: 16px;
+  font-weight: 300;
+}
+
+.pricing .box ul {
+  padding: 0;
+  list-style: none;
+  color: #124265;
+  text-align: center;
+  line-height: 20px;
+  font-size: 14px;
+}
+
+.pricing .box ul li {
+  padding-bottom: 16px;
+}
+
+.pricing .box ul .na {
+  color: #ccc;
+  text-decoration: line-through;
+}
+
+.pricing .box .btn-wrap {
+  padding: 15px;
+  text-align: center;
+}
+
+.pricing .box .btn-buy {
+  display: inline-block;
+  padding: 10px 40px;
+  border-radius: 4px;
+  color: #2487ce;
+  transition: none;
+  font-size: 14px;
+  font-family: "Raleway", sans-serif;
+  font-weight: 600;
+  transition: 0.3s;
+  border: 2px solid #2487ce;
+}
+
+.pricing .box .btn-buy:hover {
+  background: #2487ce;
+  color: #fff;
+}
+
+.pricing .featured {
+  background: #2487ce;
+}
+
+.pricing .featured h3,
+.pricing .featured h4,
+.pricing .featured h4 span,
+.pricing .featured ul,
+.pricing .featured ul .na {
+  color: #fff;
+}
+
+.pricing .featured .btn-wrap {
+  padding: 15px;
+  text-align: center;
+}
+
+.pricing .featured .btn-buy {
+  color: #fff;
+  border: 2px solid #fff;
+}
+
+.pricing .featured .btn-buy:hover {
+  background: #fff;
+  color: #2487ce;
+}
+
+/*--------------------------------------------------------------
+# Frequently Asked Questions
+--------------------------------------------------------------*/
+.faq .faq-list {
+  padding: 0 100px;
+}
+
+.faq .faq-list ul {
+  padding: 0;
+  list-style: none;
+}
+
+.faq .faq-list li + li {
+  margin-top: 15px;
+}
+
+.faq .faq-list li {
+  padding: 20px;
+  background: #fff;
+  border-radius: 4px;
+  position: relative;
+}
+
+.faq .faq-list a {
+  display: block;
+  position: relative;
+  font-family: "Poppins", sans-serif;
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 500;
+  padding: 0 30px;
+  outline: none;
+  cursor: pointer;
+}
+
+.faq .faq-list .icon-help {
+  font-size: 24px;
+  position: absolute;
+  right: 0;
+  left: 20px;
+  color: #87c1ea;
+}
+
+.faq .faq-list .icon-show,
+.faq .faq-list .icon-close {
+  font-size: 24px;
+  position: absolute;
+  right: 0;
+  top: 0;
+}
+
+.faq .faq-list p {
+  margin-bottom: 0;
+  padding: 10px 0 0 0;
+}
+
+.faq .faq-list .icon-show {
+  display: none;
+}
+
+.faq .faq-list a.collapsed {
+  color: #343a40;
+}
+
+.faq .faq-list a.collapsed:hover {
+  color: #2487ce;
+}
+
+.faq .faq-list a.collapsed .icon-show {
+  display: inline-block;
+}
+
+.faq .faq-list a.collapsed .icon-close {
+  display: none;
+}
+
+@media (max-width: 1200px) {
+  .faq .faq-list {
+    padding: 0;
+  }
+}
+
+/*--------------------------------------------------------------
+# Contact
+--------------------------------------------------------------*/
+
+.contact .info-contato {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 20px;
+}
+
+.contact p {
+  font-family: "Caviar Dreams";
+  color: #000;
+  font-weight: 500;
+  font-size: 18px;
+  text-align: center;
+}
+
+.contact .section-title h2 {
+  font-size: 32px;
+  font-weight: 700;
+  text-transform: inherit;
+  text-align: center;
+}
+
+.contact i {
+  color: #8c8c8c;
+}
+
+.contact .info {
+  width: 100%;
+  background: #fff;
+}
+
+.contact .info i {
+  font-size: 20px;
+  color: #2487ce;
+  float: left;
+  width: 44px;
+  height: 44px;
+  background: #e3f0fa;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 5px;
+  transition: all 0.3s ease-in-out;
+}
+
+.contact .info h4 {
+  padding: 0 0 0 60px;
+  font-size: 22px;
+  font-weight: 600;
+  margin-bottom: 5px;
+  color: #124265;
+}
+
+.contact .info p {
+  padding: 0 0 0 60px;
+  margin-bottom: 0;
+  font-size: 14px;
+  color: #217bbc;
+}
+
+.contact .info .email,
+.contact .info .phone {
+  margin-top: 40px;
+}
+
+.contact .info .email:hover i,
+.contact .info .address:hover i,
+.contact .info .phone:hover i {
+  background: #2487ce;
+  color: #fff;
+}
+
+#contact .social-links a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #656366;
+  color: #fff !important;
+  line-height: 1;
+  padding: 8px 0;
+  margin-right: 4px;
+  border-radius: 100px;
+  text-align: center;
+  width: 45px;
+  height: 45px;
+  transition: 0.3s;
+  font-family: "Montserrat";
+  font-size: 16px;
+}
+
+#contact .social-links a i {
+  color: #fff;
+  font-size: 23px;
+}
+
+#contact .social-links .mapa-link {
+  font-size: 18px;
+  display: inline;
+  background: #656366;
+  color: #fff !important;
+  line-height: 1;
+  padding: 8px 0;
+  margin-right: 4px;
+  border-radius: 100px;
+  text-align: center;
+  width: auto;
+  height: auto;
+  transition: 0.3s;
+  padding: 10px;
+}
+
+.contact .php-email-form {
+  width: 100%;
+  background: #fff;
+  padding: 0 50px;
+}
+
+.contact .php-email-form .form-group {
+  padding-bottom: 8px;
+}
+
+.contact .php-email-form .error-message {
+  display: none;
+  color: #fff;
+  background: #ed3c0d;
+  text-align: left;
+  padding: 15px;
+  font-weight: 600;
+}
+
+.contact .php-email-form .error-message br + br {
+  margin-top: 25px;
+}
+
+.contact .php-email-form .sent-message {
+  display: none;
+  color: #fff;
+  background: #18d26e;
+  text-align: center;
+  padding: 15px;
+  font-weight: 600;
+}
+
+.contact .php-email-form .loading {
+  display: none;
+  background: #fff;
+  text-align: center;
+  padding: 15px;
+}
+
+.contact .php-email-form .loading:before {
+  content: "";
+  display: inline-block;
+  border-radius: 50%;
+  width: 24px;
+  height: 24px;
+  margin: 0 10px -6px 0;
+  border: 3px solid #18d26e;
+  border-top-color: #eee;
+  animation: animate-loading 1s linear infinite;
+}
+
+.contact .php-email-form input,
+.contact .php-email-form textarea {
+  border-radius: 0;
+  box-shadow: none;
+  font-size: 14px;
+  border-radius: 4px;
+}
+
+.contact .php-email-form input:focus,
+.contact .php-email-form textarea:focus {
+  border-color: #2487ce;
+}
+
+.contact .php-email-form input {
+  height: 44px;
+}
+
+.contact .php-email-form textarea {
+  padding: 10px 12px;
+}
+
+.contact .php-email-form button[type="submit"] {
+  background: #000;
+  border: 0;
+  padding: 10px 30px;
+  color: #fff;
+  transition: 0.4s;
+  width: 100%;
+  text-transform: uppercase;
+  font-weight: bold;
+}
+
+.contact .php-email-form button[type="submit"]:hover {
+  background: #a09b9b;
+}
+
+::-webkit-input-placeholder {
+  /* Edge */
+  font-family: "Caviar Dreams";
+  opacity: 0.7;
+  color: #000;
+}
+
+:-ms-input-placeholder {
+  /* Internet Explorer 10-11 */
+  font-family: "Caviar Dreams";
+  opacity: 0.7;
+  color: #000;
+}
+
+::placeholder {
+  font-family: "Caviar Dreams";
+  opacity: 0.7;
+  color: #000;
+}
+
+@keyframes animate-loading {
+  0% {
+    transform: rotate(0deg);
+  }
+
+  100% {
+    transform: rotate(360deg);
+  }
+}
+@media screen and (max-width: 768px) {
+  .contact .row {
+    display: flex;
+    flex-direction: column-reverse;
+  }
+
+  .contact .php-email-form {
+    padding: 0 0 50px 0;
+  }
+}
+
+/*--------------------------------------------------------------
+# Blog
+--------------------------------------------------------------*/
+
+#blog .back-blog {
+  background: #f5f5f5;
+  padding: 30px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+#blog img {
+  width: 100%;
+}
+
+#blog h3 {
+  font-family: "Caviar Dreams";
+  font-weight: 700;
+}
+
+#blog p {
+  font-family: "Caviar Dreams";
+  font-weight: 600;
+}
+
+#blog .blog-page {
+  padding: 50px 50px 0;
+  gap: 20px;
+  display: flex;
+  flex-direction: column;
+  flex-wrap: nowrap;
+}
+
+#blog .autor {
+  display: flex;
+  align-items: center;
+}
+
+#blog .autor img {
+  width: 100%;
+  border-radius: 100px;
+  height: 60px;
+}
+
+#blog .autor .dados {
+  padding-left: 20px;
+  font-weight: 700;
+}
+
+#blog .autor .dados span {
+  font-size: 13px;
+  font-weight: 600;
+  color: #000;
+  font-family: "Red Hat Display", sans-serif;
+}
+
+#blog .social-links {
+  text-align: right;
+}
+
+#blog .social-links a {
+  font-size: 18px;
+  display: inline-block;
+  background: #656366;
+  color: #fff;
+  line-height: 1;
+  padding: 8px 0;
+  margin-right: 4px;
+  border-radius: 100px;
+  text-align: center;
+  width: 36px;
+  height: 36px;
+  transition: 0.3s;
+}
+
+#blog .description p {
+  font-weight: 600;
+  font-family: "Montserrat", sans-serif;
+}
+
+#blog .search-container {
+  border-bottom: 1px solid;
+}
+
+#blog input[type="text"] {
+  padding: 6px;
+  margin-top: 8px;
+  font-size: 17px;
+  border: none;
+  width: 94.6%;
+}
+
+#blog input[type="text"]:focus:focus-visible {
+  outline: none;
+}
+
+#blog .search-container button {
+  padding: 6px 10px;
+  margin-top: 8px;
+  background: transparent;
+  font-size: 17px;
+  border: none;
+  cursor: pointer;
+  color: #1e1e1e;
+}
+
+#blog .search-container button:hover {
+  background: #ccc;
+}
+
+#blog .pagination .page-numbers {
+  display: flex;
+  justify-content: space-between;
+  width: fit-content;
+  list-style: none;
+}
+
+#blog .pagination .page-numbers {
+  color: #000;
+  padding: 8px 16px;
+  text-decoration: none;
+  font-family: "Archivo";
+  font-size: 20px;
+}
+
+#blog .pagination .page-numbers:hover {
+  text-decoration: underline;
+}
+
+#blog .pagination .page-numbers i {
+  font-weight: 600;
+  color: #000;
+}
+
+#blog .pagination .page-numbers .current {
+  font-weight: bold;
+  color: #000;
+  text-decoration: underline;
+}
+
+#blog .nav-links {
+  font-family: "Caviar Dreams";
+  display: flex;
+  justify-content: center;
+  padding-top: 30px;
+}
+
+#blog .nav-links a {
+  color: #000;
+  font-weight: 700;
+}
+
+#blog .nav-links a:hover {
+  text-decoration: underline;
+}
+
+#blog .blog-image-destack {
+  background-size: cover;
+  height: 400px;
+}
+
+@media screen and (max-width: 600px) {
+  #blog .search-container {
+    float: none;
+  }
+  #blog a,
+  #blog input[type="text"],
+  #blog .search-container button {
+    float: none;
+    display: block;
+    text-align: left;
+    width: 100%;
+    margin: 0;
+    padding: 14px;
+  }
+  #blog input[type="text"] {
+    border: 1px solid #ccc;
+  }
+  #blog .social-links {
+    text-align: center;
+    padding-top: 20px;
+  }
+}
+
+/*--------------------------------------------------------------
+# Autores
+--------------------------------------------------------------*/
+.autores .select,
+.autor-obra .select {
+  gap: 20px;
+}
+
+.autores .obra-img {
+  display: flex;
+  justify-content: center;
+}
+
+.autores .select div,
+.autor-obra .select div {
+  border-bottom: 1px solid;
+}
+
+.autores select,
+.autor-obra select {
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  background: url("../img/arrow-select.png") no-repeat center right #fff;
+  border: none;
+  font-size: 15px;
+  padding-right: 20px;
+  width: 100%;
+  font-family: "Caviar Dreams";
+  text-transform: capitalize;
+}
+
+.autores select:focus:focus-visible,
+.autor-obra select:focus:focus-visible {
+  outline: none;
+}
+
+.autores img {
+  height: 300px;
+  max-width: 100%;
+}
+
+.autores .relative a {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  bottom: 10px;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  text-align: center;
+}
+
+.autores .nome-autor {
+  display: flex;
+  align-content: center;
+  justify-content: center;
+  align-items: flex-end;
+  background: rgb(0, 0, 0);
+  background: linear-gradient(0deg, rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, 0) 50%);
+  width: 100%;
+  position: absolute;
+  top: 0;
+  height: 100%;
+}
+
+.autores .nome-autor h3 {
+  position: relative;
+  color: #fff;
+  font-weight: bold;
+  bottom: 10px;
+  width: 95%;
+}
+
+.img-fluid {
+  max-width: 100%;
+  height: auto !important;
+}
+
+@media screen and (max-width: 768px) {
+  .autores .select {
+    padding: 15px;
+  }
+
+  .autores img {
+    width: 100%;
+    height: 400px;
+  }
+}
+
+/*--------------------------------------------------------------
+# Autores/Obras
+--------------------------------------------------------------*/
+.autor-obra .breadcrumbs,
+.obra .breadcrumbs {
+  display: flex;
+  justify-content: space-between;
+  margin: 0;
+  margin-bottom: 50px;
+  font-family: "Caviar Dreams";
+  text-transform: lowercase;
+  border-bottom: 1px solid;
+  background: none;
+}
+
+.autor-obra .breadcrumbs a,
+.obra .breadcrumbs a {
+  color: #000;
+  text-decoration: none;
+  transition: 0.3s;
+}
+
+.autor-obra .breadcrumbs a:hover,
+.obra .breadcrumbs a:hover {
+  font-weight: bold;
+  text-decoration: underline;
+}
+
+.autor-obra .breadcrumbs a.voltar,
+.obra .breadcrumbs a.voltar {
+  font-weight: bold;
+  text-decoration: underline;
+}
+
+.autor-obra .breadcrumbs span,
+.obra .breadcrumbs span {
+  font-weight: bold;
+}
+
+.autor-obra .section-title a {
+  font-family: "Caviar Dreams";
+  color: #979797;
+  text-decoration: underline;
+  font-weight: bold;
+  font-size: 18px;
+}
+
+.autor-obra .box-obra {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  flex-direction: column;
+  justify-content: center;
+  background-color: #f1f1f1;
+  border-radius: 20px;
+  padding: 33px 0 33px;
+}
+
+.obra .produto-no-stock {
+  font-weight: bold;
+  display: block;
+  text-align: center;
+  background: red;
+  padding: 10px;
+  color: #fff;
+}
+
+.autor-obra .box-obra .conteudo {
+  height: 300px;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  justify-content: center;
+}
+
+.autor-obra .selo {
+  position: absolute;
+  z-index: 10;
+}
+
+.autor-obra .selo img {
+  width: 100px;
+  max-width: 100%;
+}
+
+.autor-obra img {
+  width: auto;
+  /* height: 300px; */
+  max-height: 90%;
+  max-width: 90%;
+  margin: auto;
+  display: block;
+}
+
+.autor-obra .box-obra h3 {
+  color: #000;
+  font-weight: 700;
+  font-size: 18px;
+  text-align: center;
+  min-height: 22px;
+  padding: 0 12px;
+}
+
+.autor-obra .leia-mais {
+  position: absolute;
+  bottom: 30px;
+  font-weight: bold;
+}
+
+.autor-obra .leia-mais a {
+  font-weight: bold;
+}
+
+@media (max-width: 992px) {
+  .autor-obra .select .col,
+  .autores .select .col {
+    flex: auto;
+  }
+}
+
+/*--------------------------------------------------------------
+# Breadcrumbs
+--------------------------------------------------------------*/
+.breadcrumbs {
+  padding: 15px 0;
+  background: #f8fbfe;
+  min-height: 40px;
+  margin-top: 72px;
+}
+
+@media (max-width: 992px) {
+  .breadcrumbs {
+    margin-top: 58px;
+  }
+}
+
+.breadcrumbs h2 {
+  font-size: 24px;
+  font-weight: 300;
+}
+
+.breadcrumbs ol {
+  display: flex;
+  flex-wrap: wrap;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  font-size: 14px;
+}
+
+.breadcrumbs ol li + li {
+  padding-left: 10px;
+}
+
+.breadcrumbs ol li + li::before {
+  display: inline-block;
+  padding-right: 10px;
+  color: #1a5e90;
+  content: "/";
+}
+
+@media (max-width: 768px) {
+  .breadcrumbs .d-flex {
+    display: block !important;
+  }
+
+  .breadcrumbs ol {
+    display: block;
+  }
+
+  .breadcrumbs ol li {
+    display: inline-block;
+  }
+}
+
+/*--------------------------------------------------------------
+# Termo de uso
+--------------------------------------------------------------*/
+
+section.termo-uso:nth-child(even) {
+  padding-top: 80px;
+}
+
+section.termo-uso:nth-child(even),
+section.termo-uso:nth-child(odd) {
+  padding-top: 80px;
+}
+
+.section-back-impar {
+  background: #f9f9f9;
+}
+
+.termo-uso h2 {
+  font-family: "Caviar Dreams";
+  font-weight: 800;
+  text-transform: uppercase;
+  color: #000;
+}
+
+.termo-uso p,
+.termo-uso div {
+  font-family: "Caviar Dreams";
+  font-weight: 600;
+  color: #000;
+}
+
+/*--------------------------------------------------------------
+# Footer
+--------------------------------------------------------------*/
+#footer {
+  color: #fff;
+  font-size: 14px;
+  background: #f8fbfe;
+  box-shadow: 0px 2px 15px rgba(18, 66, 101, 0.08);
+}
+
+#footer .footer-top {
+  padding: 60px 0 30px 0;
+  background: #0c0c0c;
+}
+
+#footer .footer-top .footer-contact {
+  margin-bottom: 30px;
+}
+
+#footer .footer-top .footer-contact h3 {
+  font-size: 26px;
+  margin: 0 0 10px 0;
+  padding: 2px 0 2px 0;
+  line-height: 1;
+  font-weight: 300;
+}
+
+#footer .footer-top .footer-contact p {
+  font-size: 14px;
+  line-height: 24px;
+  margin-bottom: 0;
+  font-family: "Caviar Dreams";
+  color: #fff;
+  padding-bottom: 10px;
+}
+
+#footer .footer-top h4 {
+  font-size: 16px;
+  font-weight: bold;
+  position: relative;
+  padding-bottom: 12px;
+  font-family: "Caviar Dreams";
+  text-transform: uppercase;
+}
+
+#footer .footer-top .footer-links {
+  margin-bottom: 30px;
+}
+
+#footer .footer-top .footer-links ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+#footer .footer-top .footer-links ul i {
+  padding-right: 2px;
+  color: #2487ce;
+  font-size: 18px;
+  line-height: 1;
+}
+
+#footer .footer-top .footer-links ul li {
+  padding: 10px 0;
+  display: flex;
+  align-items: center;
+}
+
+#footer .footer-top .footer-links ul li:first-child {
+  padding-top: 0;
+}
+
+#footer .footer-top .footer-links ul a {
+  color: #fff;
+  transition: 0.3s;
+  display: inline-block;
+  line-height: 1;
+  font-family: "Caviar Dreams";
+  opacity: 0.7;
+}
+
+#footer .footer-top .footer-links ul a:hover {
+  text-decoration: none;
+  color: #000;
+  background: #fff;
+  padding: 5px;
+  font-weight: bold;
+  opacity: 1;
+}
+
+#footer .footer-top img {
+  margin-bottom: 0.5rem;
+  width: 100%;
+}
+
+#footer .footer-copy {
+  background: #1e1e1e;
+}
+
+#footer .footer-newsletter {
+  font-size: 15px;
+}
+
+#footer .footer-newsletter p {
+  font-size: 12px;
+  color: #fff;
+  font-family: "Caviar Dreams";
+  margin-bottom: 0;
+  padding-bottom: 12px;
+}
+
+#footer .footer-newsletter form {
+  background: #fff;
+  position: relative;
+  border-radius: 5px;
+  text-align: left;
+  border: 1px solid #cde5f6;
+  display: flex;
+  padding: 6px 10px;
+  width: 190px;
+}
+
+#footer .footer-newsletter form input[type="email"] {
+  border: 0;
+  padding: 4px 8px;
+  width: calc(100% - 50px);
+  margin: 0;
+}
+
+#footer .footer-newsletter form button {
+  position: absolute;
+  top: -1px;
+  right: -2px;
+  bottom: -1px;
+  border: 0;
+  background: none;
+  font-size: 16px;
+  padding: 6px 10px;
+  background: #656366;
+  color: #fff;
+  transition: 0.3s;
+  border-radius: 5px;
+  box-shadow: 0px 2px 15px rgba(0, 0, 0, 0.1);
+}
+
+#footer .footer-newsletter form button i {
+  font-size: 30px;
+  font-weight: 600;
+  top: 2px;
+  position: relative;
+}
+
+#footer .footer-newsletter form input[type="submit"]:before {
+  content: "C";
+  color: #fff;
+  font-size: 16px;
+}
+
+#footer .footer-newsletter form input[type="submit"]:hover {
+  background: #3194db;
+}
+
+#footer .credits {
+  padding-top: 5px;
+  font-size: 13px;
+  color: #444444;
+}
+
+#footer .social-links a {
+  font-size: 18px;
+  display: inline-block;
+  background: #656366;
+  color: #fff;
+  line-height: 1;
+  padding: 8px 0;
+  margin-right: 4px;
+  border-radius: 100px;
+  text-align: center;
+  width: 36px;
+  height: 36px;
+  transition: 0.3s;
+}
+
+#footer .social-links a:hover {
+  background: #fff;
+  color: #000;
+  text-decoration: none;
+}
+
+/* Bootstrap */
+.align-items-flex-end {
+  align-items: flex-end;
+}
+
+@media screen and (max-width: 768px) {
+  #footer .footer-top h4 {
+    text-align: center;
+  }
+
+  #footer .footer-top img {
+    margin-top: 30px;
+    width: auto;
+  }
+
+  #footer .footer-newsletter form {
+    width: 230px;
+  }
+
+  #footer .footer-top .footer-links ul a,
+  #footer .footer-newsletter form {
+    margin: auto;
+  }
+
+  #footer .footer-copy > div {
+    justify-content: space-between;
+    flex-direction: column;
+  }
+
+  #footer .footer-copy > div img {
+    padding-top: 15px;
+  }
+
+  #footer .social-links,
+  #footer .footer-newsletter p {
+    text-align: center;
+  }
+}
+/*--------------------------------------------------------------
+# General
+--------------------------------------------------------------*/
+
+.pagination {
+  display: flex;
+  justify-content: space-between;
+  width: fit-content;
+}
+
+.pagination .prev.page-numbers,
+.next.page-numbers {
+  color: #000;
+  padding: 8px 16px;
+  text-decoration: none;
+  font-family: "Archivo";
+  font-size: 20px;
+}
+
+.pagination .prev.page-numbers:hover,
+.next.page-numbers:hover {
+  text-decoration: underline;
+}
+
+.pagination .prev.page-numbers i,
+.next.page-numbers i {
+  font-weight: 600;
+  color: #000;
+}
+
+.pagination a.active {
+  font-weight: bold;
+  color: #000;
+  text-decoration: underline;
+}
+
+.pagination .page-numbers {
+  display: none;
+}
+
+.pagination .prev.page-numbers {
+  display: block !important;
+}
+
+.pagination .next.page-numbers {
+  display: block !important;
+}
+
+.w-100 {
+  width: 100%;
+}
+
+.h-100 {
+  height: 100%;
+}
+
+/* The Modal (background) */
+.modal {
+  display: none; /* Hidden by default */
+  position: fixed; /* Stay in place */
+  z-index: 999; /* Sit on top */
+  padding-top: 100px; /* Location of the box */
+  left: 0;
+  top: 0;
+  width: 100%; /* Full width */
+  height: 100%; /* Full height */
+  overflow: auto; /* Enable scroll if needed */
+  background-color: rgb(0, 0, 0); /* Fallback color */
+  background-color: rgba(0, 0, 0, 0.4); /* Black w/ opacity */
+}
+
+/* Modal Content */
+.modal-content {
+  position: relative;
+  background-color: #f1f1f1;
+  margin: auto;
+  padding: 30px;
+  width: 60%;
+  box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.2), 0 6px 20px 0 rgba(0, 0, 0, 0.19);
+  -webkit-animation-name: animatetop;
+  -webkit-animation-duration: 0.4s;
+  animation-name: animatetop;
+  animation-duration: 0.4s;
+}
+
+/* Add Animation */
+@-webkit-keyframes animatetop {
+  from {
+    top: -300px;
+    opacity: 0;
+  }
+  to {
+    top: 0;
+    opacity: 1;
+  }
+}
+
+@keyframes animatetop {
+  from {
+    top: -300px;
+    opacity: 0;
+  }
+  to {
+    top: 0;
+    opacity: 1;
+  }
+}
+
+/* The Close Button */
+.close {
+  color: #656366;
+  float: right;
+  font-size: 28px;
+  font-weight: bold;
+  border: 2px solid #656366;
+  border-radius: 100px;
+  width: 30px;
+  height: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.close:hover,
+.close:focus {
+  color: #656366;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.modal-header {
+  padding: 2px 16px;
+  background-color: #f1f1f1;
+  color: #000;
+  border: none;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.modal-body {
+  padding: 2px 16px;
+  display: flex;
+  gap: 30px;
+  flex-direction: column;
+  font-family: "Caviar Dreams";
+}
+
+.modal-body h2 {
+  font-weight: bold;
+}
+
+.modal-body h5 {
+  color: #77838f;
+}
+
+.modal-body div:nth-child(2) {
+  max-height: 500px;
+  overflow: auto;
+}
+
+/* Full-width input fields */
+.modal input[type="text"],
+.modal input[type="email"],
+.modal input[type="password"],
+.woocommerce-billing-fields input[type="text"],
+.woocommerce-billing-fields input[type="email"],
+.woocommerce-billing-fields input[type="password"],
+.woocommerce form .form-row input.input-text,
+.woocommerce form .form-row textarea,
+.select2-container--default
+  .select2-selection--single
+  .select2-selection__rendered,
+select,
+input[type="tel"],
+textarea {
+  width: 100%;
+  padding: 12px 20px;
+  margin: 0px 0 8px 0;
+  display: inline-block;
+  border: 1px solid #000;
+  box-sizing: border-box;
+  font-family: "Caviar Dreams";
+  background-color: #f9f9f9;
+}
+
+/* Set a style for all buttons */
+.modal button {
+  background-color: #000;
+  color: white;
+  padding: 14px 20px;
+  margin: 8px 0;
+  border: none;
+  cursor: pointer;
+  width: 100%;
+  font-family: "Caviar Dreams";
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+
+.modal button:hover {
+  opacity: 0.8;
+}
+
+/* Extra styles for the cancel button */
+.modal .cancelbtn {
+  width: auto;
+  padding: 10px 18px;
+  background-color: #f44336;
+}
+
+/* Center the image and position the close button */
+.modal .imgcontainer {
+  text-align: center;
+  position: relative;
+}
+
+.modal .form-modal {
+  width: 30%;
+  background: #fff;
+}
+
+.modal .form-modal label {
+  font-family: "Caviar Dreams";
+  font-weight: 900;
+}
+
+.modal .container {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  width: 100%;
+}
+
+.modal .recuperar-senha div:first-child {
+  text-align: center;
+}
+
+.modal .recuperar-senha div:first-child h3 {
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.modal .recuperar-senha div:first-child p {
+  margin-bottom: 0;
+  font-size: 17px;
+  font-family: "Caviar Dreams";
+}
+
+.modal .rec-senha {
+  display: flex;
+  justify-content: space-between;
+}
+
+.modal .rec-senha a {
+  font-family: "Caviar Dreams";
+  color: #000;
+  text-decoration: underline;
+  font-weight: 600;
+}
+
+.modal .aceite-termo-uso {
+  display: flex;
+  justify-content: start;
+  font-family: "Caviar Dreams";
+}
+
+.modal .aceite-termo-uso a {
+  font-weight: 700;
+  text-decoration: underline;
+  color: #000;
+  font-family: "Caviar Dreams";
+}
+
+.modal .aceite-termo-uso input {
+  margin-right: 10px;
+}
+
+.modal input:focus:focus-visible {
+  outline: none;
+}
+
+.modal .login div:first-child {
+  text-align: center;
+}
+
+.modal .login div:first-child h3 {
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.modal .login div:first-child p {
+  margin-bottom: 0;
+  font-size: 17px;
+  font-family: "Caviar Dreams";
+}
+
+#senha,
+#confirmar-senha {
+  border-right: none;
+}
+
+.modal .senha-nao-confere {
+  background-color: rgb(214, 129, 129);
+  width: 100%;
+  padding: 10px;
+  color: #000;
+  font-family: "MontSerrat";
+  display: none;
+  font-weight: bold;
+}
+
+.modal .olho-senha {
+  border: 1px solid #000;
+  padding: 8px 20px;
+  margin: 0px 0 8px 0;
+  top: 0;
+  border-left: none;
+  background-color: #f9f9f9;
+  cursor: pointer;
+}
+
+.modal .olho-senha .olho-aberto,
+.confirmarSenhaolho-aberto {
+  display: none;
+}
+
+/* Add Zoom Animation */
+.modal .animate {
+  -webkit-animation: animatezoom 0.6s;
+  animation: animatezoom 0.6s;
+}
+
+@-webkit-keyframes animatezoom {
+  from {
+    -webkit-transform: scale(0);
+  }
+  to {
+    -webkit-transform: scale(1);
+  }
+}
+
+@keyframes animatezoom {
+  from {
+    transform: scale(0);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+/* #id03 {
+    padding-top: 0;
+} */
+
+/* Change styles for span and cancel button on extra small screens */
+@media screen and (max-width: 768px) {
+  .modal .container {
+    width: 100%;
+  }
+
+  .modal span.psw {
+    display: block;
+    float: none;
+  }
+  .modal .cancelbtn {
+    width: 100%;
+  }
+  .modal .form-modal {
+    width: 96%;
+    padding: 15px;
+  }
+}
+
+.disabled,
+.disabled:hover {
+  cursor: not-allowed !important;
+  opacity: 0.5 !important;
+}
+
+.flickity-enabled {
+  position: relative;
+}
+
+.flickity-enabled:focus {
+  outline: none;
+}
+
+.flickity-viewport {
+  overflow: hidden;
+  position: relative;
+  height: 100%;
+}
+
+.flickity-slider {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+}
+
+.flickity-enabled.is-draggable {
+  -webkit-tap-highlight-color: transparent;
+  tap-highlight-color: transparent;
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+  user-select: none;
+}
+
+.flickity-enabled.is-draggable .flickity-viewport {
+  cursor: move;
+  cursor: -webkit-grab;
+  cursor: grab;
+}
+
+.flickity-enabled.is-draggable .flickity-viewport.is-pointer-down {
+  cursor: -webkit-grabbing;
+  cursor: grabbing;
+}
+
+.flickity-prev-next-button {
+  position: absolute;
+  top: 50%;
+  width: 44px;
+  height: 44px;
+  border: none;
+  border-radius: 50%;
+  background: white;
+  background: hsla(0, 0%, 100%, 0.75);
+  cursor: pointer;
+  /* vertically center */
+  -webkit-transform: translateY(-50%);
+  transform: translateY(-50%);
+}
+
+.flickity-prev-next-button:hover {
+  background: white;
+}
+
+.flickity-prev-next-button:focus {
+  outline: none;
+  box-shadow: 0 0 0 5px #09f;
+}
+
+.flickity-prev-next-button:active {
+  opacity: 0.6;
+}
+
+.flickity-prev-next-button.previous {
+  left: 10px;
+}
+.flickity-prev-next-button.next {
+  right: 10px;
+}
+
+.flickity-prev-next-button:disabled {
+  opacity: 0.3;
+  cursor: auto;
+}
+
+.flickity-prev-next-button svg {
+  position: absolute;
+  left: 20%;
+  top: 20%;
+  width: 60%;
+  height: 60%;
+}
+
+.flickity-prev-next-button .arrow {
+  fill: #333;
+}
+
+.carousel {
+  background: #fafafa;
+}
+
+.carousel-main {
+  margin-bottom: 8px;
+}
+
+.carousel-cell {
+  width: 100%;
+  height: 504px;
+  margin-right: 8px;
+  border-radius: 5px;
+  display: flex;
+  align-items: center;
+}
+
+.carousel-nav .carousel-cell {
+  height: 100px;
+  width: 100px;
+}
+
+.carousel-nav .carousel-cell img {
+  height: auto;
+  width: auto;
+  max-width: 100px;
+}
+
+.carousel-main img {
+  display: block;
+  margin: 0 auto;
+  width: 70%;
+  height: auto;
+  max-height: 400px;
+}
+
+.obra .box-compra {
+  background: #f1f1f1;
+  padding: 50px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  font-family: "Caviar Dreams";
+}
+
+.obra .box-compra h2 {
+  margin-bottom: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  font-size: 25px;
+}
+
+.obra .box-compra p {
+  margin: 0;
+  font-size: 20px;
+}
+
+.obra .box-compra p b {
+  font-weight: 600;
+}
+
+.obra .box-compra a {
+  width: 100%;
+  display: block;
+  padding: 10px;
+  text-align: center;
+}
+
+.obra .box-compra .btn-sob-consulta {
+  background: #000;
+  color: #fff;
+  transition: color 0.15s ease-in-out, background-color 0.15s ease-in-out,
+    border-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out;
+}
+
+.obra .box-compra .btn-sob-consulta:hover {
+  background: #fff;
+  color: #000;
+}
+
+.obra .box-compra .oferta {
+  text-decoration: line-through;
+}
+
+.obra .box-compra span.loading {
+  color: #fff;
+  margin-top: 5px;
+  display: none;
+  margin: auto;
+  width: 25px;
+}
+
+.obra .box-compra span.loading img {
+  width: 100%;
+}
+
+.obra .box-compra span.produto-inserido-cart {
+  padding: 5px 10px;
+  border-radius: 6px;
+  background: #04aa6d;
+  color: #fff;
+  margin-top: 5px;
+  display: none;
+  width: 100%;
+  text-align: center;
+}
+
+.obra .box-compra .prazo-entrega span {
+  font-size: 17px;
+}
+
+.acervo .slick-slide .banner-estilo {
+  width: 300px;
+  height: 400px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* .acervo .slick-slide img {
+    display: block;
+    width: 100%;
+} */
+
+.acervo .selo {
+  position: absolute;
+  z-index: 10;
+}
+
+.acervo .selo img {
+  width: 100px;
+  max-width: 100%;
+}
+
+.cd-container {
+  /* this class is used to horizontally align the gallery of items */
+  position: relative;
+  width: 90%;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+.cd-container::after {
+  /* clearfix */
+  content: "";
+  display: table;
+  clear: both;
+}
+
+.cd-img-replace {
+  /* replace text with a background-image */
+  display: inline-block;
+  overflow: hidden;
+  text-indent: 100%;
+  white-space: nowrap;
+}
+
+#cd-hamburger-menu,
+#cd-cart-trigger {
+  position: absolute;
+  top: 0;
+  height: 100%;
+}
+#cd-hamburger-menu a,
+#cd-cart-trigger a {
+  width: 60px;
+  height: 100%;
+}
+
+#cd-hamburger-menu {
+  left: 0;
+}
+#cd-hamburger-menu a {
+  background: #26292f
+    url("https://s3-us-west-2.amazonaws.com/s.cdpn.io/148866/cd-hamburger-menu.svg")
+    no-repeat center center;
+}
+@media only screen and (min-width: 1200px) {
+  #cd-hamburger-menu {
+    display: none;
+  }
+}
+
+#cd-cart-trigger {
+  right: 0;
+}
+#cd-cart-trigger a {
+  background: #26292f
+    url("https://s3-us-west-2.amazonaws.com/s.cdpn.io/148866/cd-cart.svg")
+    no-repeat center center;
+}
+@media only screen and (min-width: 1200px) {
+  #cd-cart-trigger {
+    /* cart right margin on desktop */
+    right: 0;
+  }
+  #cd-cart-trigger a {
+    position: relative;
+    width: 100px;
+    border-left: none;
+    background-color: #26292f;
+  }
+}
+
+#cd-cart {
+  position: fixed;
+  top: 0;
+  height: 100%;
+  width: 260px;
+  /* header height */
+  padding-top: 50px;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  box-shadow: 0 0 20px rgba(0, 0, 0, 0.2);
+  z-index: 3;
+}
+
+#cd-cart .cart-empty {
+  width: 100%;
+  padding: 10px;
+  background: rgb(75 179 75);
+  color: #fff;
+  font-family: "Caviar Dreams";
+  text-align: center;
+}
+@media only screen and (min-width: 768px) {
+  #cd-cart {
+    width: 350px;
+  }
+}
+@media only screen and (min-width: 1200px) {
+  #cd-cart {
+    width: 30%;
+    /* header height has changed */
+    padding-top: 80px;
+  }
+}
+
+@media only screen and (max-width: 768px) {
+  #cd-cart {
+    padding-top: 90px;
+  }
+
+  .acervo .slick-slide .banner-estilo {
+    width: auto;
+  }
+}
+
+#cd-cart {
+  right: -100%;
+  background: #fff;
+  -webkit-transition: right 0.3s;
+  -moz-transition: right 0.3s;
+  transition: right 0.3s;
+  font-family: "Caviar Dreams";
+  font-weight: 600;
+}
+#cd-cart.speed-in {
+  right: 0;
+}
+#cd-cart > * {
+  padding: 0 1em;
+}
+#cd-cart h2 {
+  font-size: 1.475rem;
+  font-weight: bold;
+  text-transform: uppercase;
+  margin: 1em 0;
+  text-align: center;
+}
+#cd-cart .cd-cart-items {
+  padding: 0;
+}
+#cd-cart .cd-cart-items li {
+  position: relative;
+  padding: 1em;
+  border-top: 1px solid #e0e6ef;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* #cd-cart .cd-cart-items li div:first-child {
+  width: 20%;
+} */
+
+#cd-cart .cd-cart-items li div:first-child img {
+  width: 100%;
+}
+
+#cd-cart .cd-cart-items li .imagem-carrinho {
+  /* width: 80%; */
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  text-align: center;
+}
+
+#cd-cart .cd-cart-items li .imagem-carrinho div:first-child {
+  width: 15.333%;
+}
+
+#cd-cart .cd-cart-items li .imagem-carrinho div:nth-child(2) {
+  width: 40%;
+}
+
+#cd-cart .cd-cart-items li:last-child {
+  border-bottom: 1px solid #e0e6ef;
+}
+#cd-cart .cd-qty,
+#cd-cart .cd-price {
+  color: #000;
+}
+#cd-cart .cd-price {
+  margin-top: 0.4em;
+  width: 40%;
+}
+#cd-cart .cd-item-remove,
+.product-remove .cd-item-remove {
+  bottom: auto;
+  border: 2px solid #000;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: url("https://s3-us-west-2.amazonaws.com/s.cdpn.io/148866/cd-remove-item.svg")
+    no-repeat center center;
+}
+.no-touch #cd-cart .cd-item-remove:hover {
+  background-color: #e0e6ef;
+}
+#cd-cart .cd-cart-total {
+  padding-top: 1em;
+  padding-bottom: 1em;
+}
+#cd-cart .cd-cart-total span {
+  float: right;
+}
+#cd-cart .cd-cart-total::after {
+  /* clearfix */
+  content: "";
+  display: table;
+  clear: both;
+}
+#cd-cart .checkout-btn {
+  display: block;
+  width: 100%;
+  height: 60px;
+  line-height: 60px;
+  background: #000;
+  color: #fff;
+  text-align: center;
+  font-weight: bold;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+.no-touch #cd-cart .checkout-btn:hover {
+  background: #a2dda8;
+}
+#cd-cart .cd-go-to-cart {
+  text-align: center;
+  margin: 1em 0;
+}
+#cd-cart .cd-go-to-cart a {
+  text-decoration: underline;
+}
+@media only screen and (min-width: 1200px) {
+  /* #cd-cart > * {
+        padding: 0 2em;
+    } */
+  #cd-cart .cd-cart-items li {
+    padding: 1em 0;
+  }
+  #cd-cart .cd-item-remove {
+    right: 2em;
+  }
+}
+
+@media only screen and (max-width: 768px) {
+  #cd-cart .cd-cart-items li {
+    display: block;
+    padding: 1em 11px;
+  }
+
+  #cd-cart .cd-price {
+    margin-top: 0.4em;
+    width: auto;
+  }
+
+  #cd-cart .cd-cart-items li .imagem-carrinho {
+    gap: 0;
+  }
+
+  #cd-cart .cd-cart-items li .imagem-carrinho div:first-child {
+    width: 70px;
+  }
+
+  #cd-cart .cd-cart-items li .imagem-carrinho div {
+    width: 33.33%;
+  }
+
+  #cd-cart .cd-cart-items li .imagem-carrinho .remove {
+    position: absolute;
+    right: 13px;
+    top: 5px;
+    width: auto;
+  }
+}
+
+#cd-shadow-layer {
+  position: fixed;
+  min-height: 100%;
+  width: 100%;
+  top: 0;
+  left: 0;
+  background: rgba(67, 87, 121, 0.6);
+  cursor: pointer;
+  z-index: 2;
+  display: none;
+}
+#cd-shadow-layer.is-visible {
+  display: block;
+  -webkit-animation: cd-fade-in 0.3s;
+  -moz-animation: cd-fade-in 0.3s;
+  animation: cd-fade-in 0.3s;
+}
+
+/* -------------------------------- 
+  
+  xkeyframes 
+  
+  -------------------------------- */
+@-webkit-keyframes cd-fade-in {
+  0% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+@-moz-keyframes cd-fade-in {
+  0% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+@keyframes cd-fade-in {
+  0% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+/* Zoom image gallery */
+.show {
+  width: 400px;
+  height: 400px;
+}
+#show-img {
+  width: 400px;
+  height: 400px;
+}
+.small-img {
+  width: 350px;
+  height: 70px;
+  margin-top: 10px;
+  position: relative;
+  left: 25px;
+}
+.small-img .icon-left,
+.small-img .icon-right {
+  width: 12px;
+  height: 24px;
+  cursor: pointer;
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  margin: auto 0;
+}
+.small-img .icon-left {
+  transform: rotate(180deg);
+}
+.small-img .icon-right {
+  right: 0;
+}
+.small-img .icon-left:hover,
+.small-img .icon-right:hover {
+  opacity: 0.5;
+}
+.small-container {
+  width: 310px;
+  height: 70px;
+  overflow: hidden;
+  position: absolute;
+  left: 0;
+  right: 0;
+  margin: 0 auto;
+}
+.small-container div {
+  width: 800%;
+  position: relative;
+}
+
+.small-container .show-small-img {
+  width: 70px;
+  height: 70px;
+  margin-right: 6px;
+  cursor: pointer;
+  float: left;
+}
+.small-container .show-small-img:last-of-type {
+  margin-right: 0;
+}
+
+.woocommerce-MyAccount-navigation ul {
+  display: flex;
+  justify-content: space-between;
+  list-style: none;
+  font-family: "Caviar Dreams";
+  padding: 0;
+}
+
+.woocommerce-MyAccount-navigation
+  ul
+  li.woocommerce-MyAccount-navigation-link--edit-address
+  a:before {
+  content: "Editar endereço";
+}
+
+.woocommerce-MyAccount-navigation ul li a,
+.woocommerce-form a {
+  color: #000;
+  font-weight: bold;
+}
+
+.woocommerce-MyAccount-navigation ul li a:hover,
+.woocommerce-form a:hover {
+  text-decoration: underline;
+}
+
+.woocommerce-MyAccount-content,
+.woocommerce-form,
+.woocommerce-form a {
+  font-family: "Caviar Dreams";
+  font-weight: bold;
+}
+
+@media only screen and (max-width: 768px) {
+  #cd-cart > * {
+    padding: 0;
+  }
+  .woocommerce-MyAccount-navigation ul {
+    display: block;
+  }
+}
+
+.woocommerce table,
+.woocommerce-billing-fields label,
+.woocommerce-billing-fields span {
+  font-family: "Caviar Dreams";
+  font-weight: 900 !important;
+}
+
+.woocommerce a.button {
+  background-color: #000 !important;
+  font-family: "Caviar Dreams";
+  color: #fff !important;
+}
+
+.woocommerce table.shop_table th,
+.woocommerce table.shop_table td {
+  border-bottom: 1px solid !important;
+  color: #000;
+}
+
+.woocommerce table.shop_table {
+  border: none !important;
+}
+
+.woocommerce form .form-row label {
+  font-family: "Caviar Dreams";
+  color: #000 !important;
+  font-weight: 900;
+  display: contents;
+}
+
+.destaque h2,
+.destaque h3,
+.destaque p {
+  color: #fff !important;
+  font-family: "Caviar Dreams";
+}
+
+.destaque p {
+  font-size: 18px !important;
+}
+
+.destaque div:first-child {
+  background: rgba(0, 0, 0, 0.4);
+  height: 100%;
+  width: 100%;
+  position: absolute;
+  top: 0 !important;
+}
+
+#footer .footer-newsletter form button br {
+  display: none;
+}
+
+#footer .footer-newsletter form p {
+  margin: 0;
+}
+
+.limpa-pesquisa,
+.limpa-pesquisa-autor,
+.limpa-pesquisa-autor-produto {
+  color: #000;
+  font-family: "Caviar Dreams";
+  font-weight: bold;
+  transition: all 0.4s;
+  padding: 5px;
+}
+
+.limpa-pesquisa:hover,
+.limpa-pesquisa-autor:hover,
+.limpa-pesquisa-autor-produto:hover {
+  color: #fff;
+  background-color: #000;
+}
+
+.wpcf7 p {
+  padding-bottom: 0 !important;
+}
+
+.cart_item a,
+.cart_itemt a:hover,
+.woocommerce-shipping-calculator a,
+.woocommerce-shipping-calculator a:hover {
+  color: #000;
+}
+
+.woocommerce form .form-row-last {
+  float: left;
+}
+
+.woocommerce-privacy-policy-text,
+.woocommerce-privacy-policy-text a,
+.payment_method_rede_credit,
+.payment-method-description,
+.woocommerce-info,
+.woocommerce-message,
+.woocommerce-message a,
+.woocommerce-message a:hover {
+  font-family: "Caviar Dreams";
+  font-weight: bold !important;
+  color: #000;
+}
+
+:where(body:not(.woocommerce-block-theme-has-button-styles))
+  .woocommerce
+  button.button.alt {
+  background: #000;
+  font-family: "Caviar Dreams";
+}
+
+.woocommerce img,
+.woocommerce-page img {
+  height: auto;
+  max-width: 30%;
+}
+
+.woocommerce a.button {
+  width: 100%;
+  text-align: center;
+  font-size: 20px;
+}
+
+.lightbox {
+  /* Default to hidden */
+  display: none;
+
+  /* Overlay entire screen */
+  position: fixed;
+  z-index: 999;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+
+  /* A bit of padding around image */
+  padding: 1em;
+
+  /* Translucent background */
+  background: rgba(0, 0, 0, 0.8);
+}
+
+/* Unhide the lightbox when it's the target */
+.lightbox:target {
+  display: block;
+}
+
+.lightbox span {
+  /* Full width and height */
+  display: block;
+  width: 100%;
+  height: 100%;
+
+  /* Size and position background image */
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: contain;
+}
+
+.ver_obra {
+  position: absolute;
+  height: 50px;
+  width: 50px !important;
+  bottom: 25px;
+  right: 25px;
+}
+
+.box-obra .conteudo {
+  position: relative;
+}
+
+.box-obra .conteudo:hover .overlay {
+  opacity: 1 !important;
+}
+
+.banner-estilo:hover .overlay {
+  opacity: 1 !important;
+}
+
+.overlay {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 100%;
+  width: 100%;
+  opacity: 0;
+  transition: 0.5s ease;
+  background-color: rgba(0, 0, 0, 0.8);
+  z-index: 10;
+  cursor: pointer;
+}
+
+.text {
+  color: white;
+  font-size: 25px;
+  position: relative;
+  top: 50%;
+  left: 50%;
+  -webkit-transform: translate(-50%, -50%);
+  -ms-transform: translate(-50%, -50%);
+  transform: translate(-50%, -50%);
+  text-align: center;
+  font-family: "Caviar Dreams";
+  padding: 5px;
+  font-weight: 600;
+}
+
+.text span {
+  font-size: 30px;
+}
+
+.overlay .btn {
+  visibility: hidden;
+}
+
+.carrega-obra,
+.carrega-acervo-pesquisa {
+  display: block;
+  width: max-content;
+  margin: auto;
+}
+
+.sem-resultado {
+  font-size: 20px;
+  font-family: "Caviar Dreams";
+  font-weight: 600;
+}
+
+#billing_postcode_field,
+#shipping_postcode_field,
+#calc_shipping_city_field {
+  margin-top: 40px;
+}
+
+#calc_shipping_country_field {
+  margin-bottom: 40px;
+}
+
+.shipping-calculator-form {
+  padding: 0;
+}
+
+.icon-rede-input {
+  position: absolute;
+  display: block;
+  width: 24px;
+  height: 28px;
+  left: 20px;
+  top: 53px;
+  pointer-events: none;
+}
+
+.woocommerce-checkout #payment div.payment_box input.input-text {
+  font-size: 16px !important;
+  padding: 10px 0 10px 33px !important;
+}
+
+.woocommerce-checkout #payment div.payment_box .form-row {
+  width: 50% !important;
+}
+
+.woocommerce #payment .form-row select {
+  width: 100% !important;
+}
+
+.wc-payment-rede-form-fields {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+}
+
+.woocommerce table.shop_table th,
+.woocommerce table.shop_table td {
+  width: 50%;
+}
+
+.woocommerce-form-coupon-toggle,
+.woocommerce-remove-coupon,
+/* tr td.actions, */
+.woocommerce-notices-wrapper,
+.woocommerce-MyAccount-navigation-link--downloads {
+  display: none;
+}
+
+.checkout-button {
+  text-transform: capitalize;
+}
+
+.woocommerce-MyAccount-content p {
+  padding: 20px 0;
+}
+
+.woocommerce-MyAccount-content .woocommerce-Address,
+.woocommerce-MyAccount-content .woocommerce-Address header {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.woocommerce-MyAccount-content .woocommerce-Address address {
+  line-height: 34px;
+}
+
+.woocommerce-MyAccount-content .woocommerce-Address address br {
+  border-bottom: 1px solid #000;
+}
+
+@media screen and (max-width: 768px) {
+  #cd-cart {
+    width: 90%;
+  }
+
+  .overlay {
+    margin: auto;
+    width: 75%;
+  }
+
+  .woocommerce-checkout #payment div.payment_box .form-row {
+    width: 100% !important;
+  }
+
+  .modal-content {
+    width: 90%;
+    padding: 20px 0;
+  }
+
+  .flip {
+    color: #000;
+    font-family: "Caviar Dreams";
+    font-weight: bold;
+    transition: all 0.4s;
+    padding: 5px;
+  }
+
+  .flip:hover {
+    color: #000;
+  }
+
+  .flip img {
+    display: inline;
+    width: 25px;
+    height: auto;
+  }
+
+  .autor-obra .select,
+  .autores .select {
+    display: none;
+  }
+}

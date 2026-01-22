@@ -1,0 +1,27 @@
+# OS / editor
+.DS_Store
+Thumbs.db
+
+# WordPress cache, logs, temp
+wp-content/cache/
+wp-content/upgrade/
+wp-content/upgrade-temp-backup/
+wp-content/wflogs/
+wp-content/wp-rocket-config/
+wp-content/backups-dup-pro/
+wp-content/10web-page-cache-config/
+wp-content/debug.log
+wp-content/*/debug.log
+
+# Uploads (large media)
+wp-content/uploads/
+
+# Misc temp files
+wp-content/temp-*
+
+# Local data files
+products.json
+wocomapi
+
+# Backups
+wp-content/updraft/
