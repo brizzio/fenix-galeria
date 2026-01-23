@@ -61,3 +61,15 @@ docker compose up -d
 
 `ash
 docker compose exec -T db sh -c 'mysql -u
+
+## Restore (DB + uploads)
+
+`ash
+cd ~/wp-local
+./scripts/restore.sh backup/YYYYmmdd-HHMMSS
+`
+
+This will:
+- start containers
+- import the database
+- restore wp-content/uploads
