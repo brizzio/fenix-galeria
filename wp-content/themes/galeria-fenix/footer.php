@@ -215,14 +215,15 @@ Para agendar um horário, favor nos contatar pelo WhatsApp: <i class="bx bxl-wha
         <div class="container d-flex align-items-center py-4">
             <div class="me-md-auto text-center text-md-start">
                 <div class="copyright">
-                    Copyright Ⓒ <?= date('Y') ?> - Projetos Sorocabacom • Todos os
+                    Copyright Ⓒ <?= date('Y') ?> - GALERIA FENIX • Todos os
                     direitos reservados
                 </div>
             </div>
             <div class="right">
-                <a href="https://sorocabacom.com.br/" target="_blak">
-                    <img title="Sorocabacom" alt="Sorocabacom" src="<?= get_template_directory_uri() ?>/assets/img/logo-sorocabacom.png" />
-                </a>
+                <a href="#" target="_blak">
+                    <img title="GALERIA FENIX" alt="GALERIA FENIX"
+                    src="<?= get_template_directory_uri() ?>/assets/img/logo-header.png"
+                    style="width:200px; height:auto;" />
             </div>
         </div>
     </div>
