@@ -14,7 +14,8 @@ if ! docker compose ps --services --status running | grep -q "^db$"; then
 fi
 
 echo "Dumping database to ${BACKUP_DIR}/db.sql"
-docker compose exec -T db sh -c "mysqldump -u\"$MYSQL_USER\" -p\"$MYSQL_PASSWORD\" \"$MYSQL_DATABASE\"" > "${BACKUP_DIR}/db.sql"
+# Use single quotes so host shell doesn't expand MYSQL_*; let the container handle it.
+docker compose exec -T db sh -c 'mysqldump --no-tablespaces -u"$MYSQL_USER" -p"$MYSQL_PASSWORD" "$MYSQL_DATABASE"' > "${BACKUP_DIR}/db.sql"
 
 # Copy uploads
 UPLOADS_SRC="wp-content/uploads"
